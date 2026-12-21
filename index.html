@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astrea — tu escritorio de Windows, a tu manera</title>
+<meta name="description" content="Astrea cambia la cara de Windows: barra, menú de apps, panel, centro de control, widgets y pantalla de bienvenida con vidrio. Gratis, liviano y se desinstala en un clic.">
+<link rel="icon" href="img/icono.png">
+<style>
+  :root{
+    --fondo:#0f1118; --tarjeta:rgba(255,255,255,.055); --borde:rgba(255,255,255,.10);
+    --texto:#e8eaf4; --suave:#a3a9c2; --acento:#9ccbfb; --acento2:#c9b6ff; --rosa:#ffb7d5; --sobre:#0e2740;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.55;overflow-x:hidden}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  .cielo{position:fixed;inset:0;z-index:-2;background:
+      radial-gradient(1200px 700px at 80% -10%,rgba(156,203,251,.20),transparent 60%),
+      radial-gradient(900px 600px at -10% 30%,rgba(201,182,255,.16),transparent 60%),
+      radial-gradient(800px 500px at 60% 110%,rgba(255,183,213,.10),transparent 60%),var(--fondo)}
+  #estrellas{position:fixed;inset:0;z-index:-1;pointer-events:none}
+  .envoltura{max-width:1160px;margin:0 auto;padding:0 24px}
+
+  nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:rgba(15,17,24,.55);border-bottom:1px solid var(--borde)}
+  nav .envoltura{display:flex;align-items:center;gap:18px;height:62px}
+  .marca{display:flex;align-items:center;gap:10px;font-weight:650;font-size:19px;text-decoration:none}
+  .marca img{width:28px;height:28px}
+  nav .enlaces{margin-left:auto;display:flex;gap:22px;font-size:14.5px;color:var(--suave)}
+  nav .enlaces a{text-decoration:none;transition:color .2s}
+  nav .enlaces a:hover{color:var(--texto)}
+  .idioma{border:1px solid var(--borde);background:var(--tarjeta);color:var(--texto);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+  .descargar-mini{background:var(--acento);color:var(--sobre);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600;text-decoration:none}
+
+  .heroe{padding:80px 0 30px;text-align:center}
+  .chip{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--borde);background:var(--tarjeta);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--suave)}
+  .chip b{color:var(--acento);font-weight:600}
+  h1{font-size:clamp(40px,7vw,80px);line-height:1.02;letter-spacing:-.03em;margin:22px 0 18px;font-weight:700}
+  .degradado{background:linear-gradient(100deg,var(--acento),var(--acento2) 55%,var(--rosa));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .bajada{font-size:clamp(16px,2vw,19px);color:var(--suave);max-width:660px;margin:0 auto}
+  .botones{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+  .boton{display:inline-flex;align-items:center;gap:10px;text-decoration:none;border-radius:999px;padding:15px 28px;font-weight:600;font-size:16px;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,background .2s}
+  .boton.lleno{background:var(--acento);color:var(--sobre);box-shadow:0 10px 40px -10px rgba(156,203,251,.7)}
+  .boton.lleno:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 16px 50px -10px rgba(156,203,251,.9)}
+  .boton.borde{border:1px solid var(--borde);background:var(--tarjeta)}
+  .boton.borde:hover{background:rgba(255,255,255,.09);transform:translateY(-2px)}
+  .boton svg{width:20px;height:20px}
+  .dato{margin-top:14px;font-size:13px;color:var(--suave)}
+
+  .vitrina{position:relative;margin:56px auto 0;max-width:1040px}
+  .vitrina .principal{width:100%;border-radius:24px;border:1px solid var(--borde);box-shadow:0 40px 120px -30px rgba(0,0,0,.8)}
+  .flota{position:absolute;border-radius:20px;border:1px solid var(--borde);box-shadow:0 30px 80px -20px rgba(0,0,0,.75);animation:flotar 7s ease-in-out infinite}
+  .flota.a{width:19%;right:-5%;top:14%;animation-delay:-2s}
+  .flota.b{width:22%;left:-6%;bottom:8%}
+  @keyframes flotar{50%{transform:translateY(-12px)}}
+
+  .cifras{display:flex;justify-content:center;gap:clamp(20px,5vw,64px);flex-wrap:wrap;margin-top:60px}
+  .cifras div{text-align:center}
+  .cifras b{display:block;font-size:34px;letter-spacing:-.02em}
+  .cifras span{color:var(--suave);font-size:14px}
+
+  section{padding:90px 0}
+  .titulo{text-align:center;margin-bottom:52px}
+  .titulo .etiqueta{display:inline-block;color:var(--acento);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+  .titulo h2{font-size:clamp(30px,4.4vw,46px);letter-spacing:-.02em;font-weight:700;line-height:1.1}
+  .titulo p{color:var(--suave);margin-top:12px;max-width:620px;margin-left:auto;margin-right:auto}
+
+  /* recorrido: imagen + detalles, alternando lados */
+  .parte{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center;margin-bottom:120px}
+  .parte:last-child{margin-bottom:0}
+  .parte.al-reves{grid-template-columns:1fr 1.25fr}
+  .parte.al-reves .foto{order:2}
+  .foto{position:relative}
+  .foto img{border-radius:22px;border:1px solid var(--borde);box-shadow:0 40px 100px -30px rgba(0,0,0,.8);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .foto:hover img{transform:translateY(-6px) scale(1.01)}
+  .foto.angosta{display:flex;justify-content:center}
+  .foto.angosta img{max-height:640px;width:auto}
+  .foto .brillo{position:absolute;inset:10% 10%;z-index:-1;filter:blur(70px);background:radial-gradient(circle,rgba(156,203,251,.35),transparent 70%)}
+  .texto .numero{font-size:13px;font-weight:700;color:var(--acento2);letter-spacing:.1em}
+  .texto h3{font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;margin:8px 0 12px;line-height:1.15}
+  .texto > p{color:var(--suave);margin-bottom:20px}
+  .lista{list-style:none;display:grid;gap:10px}
+  .lista li{position:relative;padding-left:24px;font-size:15px}
+  .lista li:before{content:"✦";color:var(--acento);position:absolute;left:0;top:2px;font-size:13px}
+  .lista li span{color:var(--suave)}
+  .atajo{display:inline-flex;gap:6px;margin-top:20px;flex-wrap:wrap}
+  kbd{font-family:inherit;font-size:13px;border:1px solid var(--borde);border-bottom-width:2px;border-radius:8px;padding:3px 9px;background:rgba(255,255,255,.06);color:var(--texto)}
+
+  /* pestañas de fotos */
+  .pestanas{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+  .pestanas button{font:inherit;font-size:13.5px;color:var(--suave);background:var(--tarjeta);border:1px solid var(--borde);border-radius:999px;padding:7px 15px;cursor:pointer;transition:all .2s}
+  .pestanas button:hover{color:var(--texto)}
+  .pestanas button.activa{background:var(--acento);color:var(--sobre);border-color:transparent}
+  .marco-pestana{display:grid}
+  .marco-pestana img{grid-area:1/1;opacity:0;transform:scale(.98);transition:opacity .4s,transform .4s;pointer-events:none}
+  .marco-pestana img.activa{opacity:1;transform:none;pointer-events:auto}
+
+  /* widgets */
+  .widgets{columns:3 260px;column-gap:16px}
+  .widgets figure{break-inside:avoid;margin-bottom:16px;background:var(--tarjeta);border:1px solid var(--borde);border-radius:22px;padding:14px;transition:transform .25s,border-color .25s}
+  .widgets figure:hover{transform:translateY(-4px);border-color:rgba(156,203,251,.35)}
+  .widgets img{border-radius:16px;width:100%}
+  .widgets figcaption{font-size:14px;color:var(--suave);padding:10px 4px 2px}
+  .widgets figcaption b{color:var(--texto);font-weight:600}
+
+  .temas{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .temas span{display:inline-flex;align-items:center;gap:7px;font-size:13px;padding:5px 12px 5px 7px;border-radius:999px;background:var(--tarjeta);border:1px solid var(--borde)}
+  .temas i{width:14px;height:14px;border-radius:50%;display:block}
+
+  .rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .tarjeta{background:var(--tarjeta);border:1px solid var(--borde);border-radius:22px;padding:24px;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,border-color .25s}
+  .tarjeta:hover{transform:translateY(-4px);background:rgba(255,255,255,.08);border-color:rgba(156,203,251,.35)}
+  .icono{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(156,203,251,.14);color:var(--acento);font-size:21px;margin-bottom:14px}
+  .tarjeta h3{font-size:17px;margin-bottom:6px}
+  .tarjeta p{color:var(--suave);font-size:14.5px}
+
+  .pasos{counter-reset:p;display:grid;gap:14px;max-width:760px;margin:0 auto}
+  .paso{display:flex;gap:18px;align-items:flex-start;background:var(--tarjeta);border:1px solid var(--borde);border-radius:20px;padding:20px 22px}
+  .paso:before{counter-increment:p;content:counter(p);flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--acento);color:var(--sobre);font-weight:700}
+  .paso h3{font-size:16.5px;margin-bottom:4px}
+  .paso p{color:var(--suave);font-size:14.5px}
+  .nota{max-width:760px;margin:18px auto 0;font-size:14px;color:var(--suave);background:rgba(201,182,255,.08);border:1px solid rgba(201,182,255,.22);border-radius:16px;padding:14px 18px}
+
+  .requisitos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;max-width:900px;margin:0 auto}
+  .req{text-align:center;padding:22px;border-radius:20px;background:var(--tarjeta);border:1px solid var(--borde)}
+  .req b{display:block;font-size:24px;color:var(--acento);margin-bottom:4px}
+  .req span{color:var(--suave);font-size:14px}
+
+  details{max-width:760px;margin:0 auto 10px;background:var(--tarjeta);border:1px solid var(--borde);border-radius:18px;padding:16px 20px}
+  summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";color:var(--acento);font-size:20px;line-height:1;transition:transform .2s}
+  details[open] summary:after{transform:rotate(45deg)}
+  details p{color:var(--suave);margin-top:10px;font-size:14.5px}
+
+  .final{text-align:center;padding:100px 0}
+  .final h2{font-size:clamp(32px,5vw,56px);letter-spacing:-.03em;line-height:1.05;margin-bottom:26px}
+  footer{padding:40px 0 60px;text-align:center;color:var(--suave);font-size:13.5px;border-top:1px solid var(--borde)}
+
+  .aparecer{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+  .aparecer.visto{opacity:1;transform:none}
+  @media (max-width:860px){
+    nav .enlaces{display:none}
+    .parte,.parte.al-reves{grid-template-columns:1fr;gap:28px;margin-bottom:80px}
+    .parte.al-reves .foto{order:0}
+    .flota{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.aparecer{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="cielo"></div>
+<canvas id="estrellas"></canvas>
+
+<nav><div class="envoltura">
+  <a class="marca" href="#"><img src="img/icono.png" alt="">Astrea</a>
+  <div class="enlaces">
+    <a href="#recorrido" data-es="Recorrido" data-en="Tour">Recorrido</a>
+    <a href="#widgets" data-es="Widgets" data-en="Widgets">Widgets</a>
+    <a href="#personalizar" data-es="Personalizar" data-en="Customize">Personalizar</a>
+    <a href="#instalar" data-es="Instalar" data-en="Install">Instalar</a>
+    <a href="#preguntas" data-es="Preguntas" data-en="FAQ">Preguntas</a>
+  </div>
+  <button class="idioma" id="idioma">English</button>
+  <a class="descargar-mini" href="AstreaSetup.exe" download data-es="Descargar" data-en="Download">Descargar</a>
+</div></nav>
+
+<header class="heroe"><div class="envoltura">
+  <span class="chip">✦ <b>v1.3.0</b> <span data-es="Gratis para Windows 10 y 11" data-en="Free for Windows 10 and 11">Gratis para Windows 10 y 11</span></span>
+  <h1><span class="degradado" data-es="Tu escritorio," data-en="Your desktop,">Tu escritorio,</span><br><span class="degradado" data-es="a tu manera" data-en="your way">a tu manera</span></h1>
+  <p class="bajada" data-es="Astrea reemplaza la cara de Windows: barra, menú de apps, panel, centro de control, widgets y pantalla de bienvenida, todo con vidrio y animaciones suaves. Los colores salen solos de tu fondo de pantalla." data-en="Astrea replaces the face of Windows: bar, app menu, panel, control center, widgets and welcome screen, all in glass with smooth animations. Colors come straight from your wallpaper.">Astrea reemplaza la cara de Windows: barra, menú de apps, panel, centro de control, widgets y pantalla de bienvenida, todo con vidrio y animaciones suaves. Los colores salen solos de tu fondo de pantalla.</p>
+  <div class="botones">
+    <a class="boton lleno" href="AstreaSetup.exe" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+      <span data-es="Descargar Astrea" data-en="Download Astrea">Descargar Astrea</span>
+    </a>
+    <a class="boton borde" href="#recorrido" data-es="Ver todo lo que tiene" data-en="See everything it has">Ver todo lo que tiene</a>
+  </div>
+  <p class="dato" data-es="4,3 MB · sin permisos de administrador · se quita en un clic" data-en="4.3 MB · no admin rights needed · removed in one click">4,3 MB · sin permisos de administrador · se quita en un clic</p>
+
+  <div class="vitrina aparecer">
+    <img class="principal" src="img/menu-apps.jpg" alt="Menú de apps de Astrea">
+    <img class="flota a" src="img/centro.jpg" alt="Centro de control">
+    <img class="flota b" src="img/w-reloj.jpg" alt="Widget de reloj">
+  </div>
+
+  <div class="cifras aparecer">
+    <div><b class="degradado">8</b><span data-es="partes que reemplaza" data-en="parts it replaces">partes que reemplaza</span></div>
+    <div><b class="degradado">12</b><span data-es="temas listos" data-en="ready-made themes">temas listos</span></div>
+    <div><b class="degradado">~40 MB</b><span data-es="de memoria" data-en="of memory">de memoria</span></div>
+    <div><b class="degradado">0 FPS</b><span data-es="menos en tus juegos" data-en="lost in your games">menos en tus juegos</span></div>
+  </div>
+</div></header>
+
+<section id="recorrido"><div class="envoltura">
+  <div class="titulo aparecer"><span class="etiqueta" data-es="Recorrido" data-en="Tour">Recorrido</span><h2 data-es="Todo lo que trae, parte por parte" data-en="Everything inside, part by part">Todo lo que trae, parte por parte</h2><p data-es="Cada parte se puede prender, apagar y ajustar a tu gusto." data-en="Every part can be turned on, off and tuned to your taste.">Cada parte se puede prender, apagar y ajustar a tu gusto.</p></div>
+
+  <!-- 1 bienvenida -->
+  <div class="parte aparecer">
+    <div class="foto"><div class="brillo"></div><img src="img/bienvenida.jpg" alt="Pantalla de bienvenida"></div>
+    <div class="texto">
+      <div class="numero">01</div>
+      <h3 data-es="Pantalla de bienvenida" data-en="Welcome screen">Pantalla de bienvenida</h3>
+      <p data-es="Lo primero que ves al prender la PC o al bloquearla: tu día de un vistazo, sobre tu fondo borroso." data-en="The first thing you see when you turn on or lock your PC: your day at a glance, over your blurred wallpaper.">Lo primero que ves al prender la PC o al bloquearla: tu día de un vistazo, sobre tu fondo borroso.</p>
+      <ul class="lista">
+        <li data-es="Hora grande, fecha y un saludo con tu nombre" data-en="Big clock, date and a greeting with your name">Hora grande, fecha y un saludo con tu nombre</li>
+        <li data-es="Tu foto de perfil dentro de una forma que se mueve sola" data-en="Your profile picture inside a gently moving shape">Tu foto de perfil dentro de una forma que se mueve sola</li>
+        <li data-es="Clima, música que suena y uso de la PC" data-en="Weather, what's playing and PC usage">Clima, música que suena y uso de la PC</li>
+        <li data-es="Tus notificaciones de Windows: las borras ahí y se borran también en Windows. Sin notificaciones aparece un dinosaurio con el que puedes jugar" data-en="Your Windows notifications: clear them there and they're cleared in Windows too. With none, a dinosaur shows up that you can play with">Tus notificaciones de Windows: las borras ahí y se borran también en Windows. Sin notificaciones aparece un dinosaurio con el que puedes jugar</li>
+        <li data-es="Entras con cualquier tecla o un clic. Con 2 pantallas, la otra se ve en vidrio" data-en="Enter with any key or a click. With 2 screens, the other one turns to glass">Entras con cualquier tecla o un clic. Con 2 pantallas, la otra se ve en vidrio</li>
+      </ul>
+      <div class="atajo"><kbd>Win</kbd><kbd>L</kbd></div>
+    </div>
+  </div>
+
+  <!-- 2 menú de apps -->
+  <div class="parte al-reves aparecer">
+    <div class="foto"><div class="brillo"></div><img src="img/menu-apps.jpg" alt="Menú de apps"></div>
+    <div class="texto">
+      <div class="numero">02</div>
+      <h3 data-es="Menú de apps" data-en="App menu">Menú de apps</h3>
+      <p data-es="Reemplaza el menú Inicio. Se abre con la tecla Windows, con una animación suave." data-en="Replaces the Start menu. Opens with the Windows key, with a smooth animation.">Reemplaza el menú Inicio. Se abre con la tecla Windows, con una animación suave.</p>
+      <ul class="lista">
+        <li data-es="Tus apps fijadas arriba: tú eliges cuáles" data-en="Your pinned apps on top: you choose which">Tus apps fijadas arriba: tú eliges cuáles</li>
+        <li data-es="Todas tus apps ordenadas solas en grupos (juegos, creatividad, desarrollo…)" data-en="All your apps sorted into groups automatically (games, creativity, development…)">Todas tus apps ordenadas solas en grupos (juegos, creatividad, desarrollo…)</li>
+        <li data-es="Lista A–Z y buscador que entiende aunque escribas mal" data-en="A–Z list and a search that understands typos">Lista A–Z y buscador que entiende aunque escribas mal</li>
+        <li data-es="Botones rápidos: captura, portapapeles, emojis, carpetas, ajustes y apagar" data-en="Quick buttons: screenshot, clipboard, emoji, folders, settings and power">Botones rápidos: captura, portapapeles, emojis, carpetas, ajustes y apagar</li>
+      </ul>
+      <div class="atajo"><kbd>Win</kbd></div>
+    </div>
+  </div>
+
+  <!-- 3 lanzador -->
+  <div class="parte aparecer">
+    <div class="foto"><div class="brillo"></div><img src="img/lanzador.jpg" alt="Lanzador"></div>
+    <div class="texto">
+      <div class="numero">03</div>
+      <h3 data-es="Lanzador y comandos" data-en="Launcher and commands">Lanzador y comandos</h3>
+      <p data-es="Empieza a escribir y aparece lo que buscas. Con el teclado, sin tocar el mouse." data-en="Start typing and what you need shows up. All from the keyboard.">Empieza a escribir y aparece lo que buscas. Con el teclado, sin tocar el mouse.</p>
+      <ul class="lista">
+        <li data-es="Apps, archivos y carpetas" data-en="Apps, files and folders">Apps, archivos y carpetas</li>
+        <li data-es="Escribe «>» para comandos: cambiar fondo, tema, apagar y más" data-en="Type “>” for commands: change wallpaper, theme, shut down and more">Escribe «&gt;» para comandos: cambiar fondo, tema, apagar y más</li>
+        <li data-es="Recuerda lo que más usas y lo pone primero" data-en="Remembers what you use most and puts it first">Recuerda lo que más usas y lo pone primero</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 4 barra -->
+  <div class="parte al-reves aparecer">
+    <div class="foto angosta"><div class="brillo"></div><img src="img/barra.jpg" alt="Barra lateral"></div>
+    <div class="texto">
+      <div class="numero">04</div>
+      <h3 data-es="Barra lateral" data-en="Side bar">Barra lateral</h3>
+      <p data-es="Reemplaza la barra de tareas de Windows con una barra fina de vidrio a un costado de la pantalla." data-en="Replaces the Windows taskbar with a thin glass bar on the side of the screen.">Reemplaza la barra de tareas de Windows con una barra fina de vidrio a un costado de la pantalla.</p>
+      <ul class="lista">
+        <li data-es="Tus apps abiertas, con un toque para cambiar entre ellas" data-en="Your open apps, one tap to switch">Tus apps abiertas, con un toque para cambiar entre ellas</li>
+        <li data-es="Bandeja con los íconos de tus programas" data-en="Tray with your programs' icons">Bandeja con los íconos de tus programas</li>
+        <li data-es="Clima, fecha, hora y tu foto" data-en="Weather, date, time and your picture">Clima, fecha, hora y tu foto</li>
+        <li data-es="Puede esconderse y salir al acercar el mouse" data-en="Can hide and come back when you move the mouse near">Puede esconderse y salir al acercar el mouse</li>
+        <li data-es="Un marco con esquinas redondeadas rodea toda la pantalla" data-en="A rounded frame wraps the whole screen">Un marco con esquinas redondeadas rodea toda la pantalla</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5 panel de arriba -->
+  <div class="parte aparecer">
+    <div class="foto">
+      <div class="brillo"></div>
+      <div class="pestanas" data-grupo="panel">
+        <button class="activa" data-es="Panel" data-en="Panel">Panel</button>
+        <button data-es="Multimedia" data-en="Media">Multimedia</button>
+        <button data-es="Rendimiento" data-en="Performance">Rendimiento</button>
+        <button data-es="Clima" data-en="Weather">Clima</button>
+      </div>
+      <div class="marco-pestana" id="panel">
+        <img class="activa" src="img/panel.jpg" alt="Panel">
+        <img src="img/panel-musica.jpg" alt="Multimedia">
+        <img src="img/panel-rendimiento.jpg" alt="Rendimiento">
+        <img src="img/panel-clima.jpg" alt="Clima">
+      </div>
+    </div>
+    <div class="texto">
+      <div class="numero">05</div>
+      <h3 data-es="Panel de arriba" data-en="Top panel">Panel de arriba</h3>
+      <p data-es="Acerca el mouse al borde de arriba y baja un panel con cuatro pestañas. Toca los botones de la izquierda para verlas." data-en="Move the mouse to the top edge and a panel with four tabs slides down. Tap the buttons on the left to see them.">Acerca el mouse al borde de arriba y baja un panel con cuatro pestañas. Toca los botones de la izquierda para verlas.</p>
+      <ul class="lista">
+        <li><b data-es="Panel:" data-en="Panel:">Panel:</b>&nbsp;<span data-es="clima, calendario, reloj, uso de la PC y música" data-en="weather, calendar, clock, PC usage and music">clima, calendario, reloj, uso de la PC y música</span></li>
+        <li><b data-es="Multimedia:" data-en="Media:">Multimedia:</b>&nbsp;<span data-es="portada, controles y letras de la canción al ritmo" data-en="cover art, controls and synced song lyrics">portada, controles y letras de la canción al ritmo</span></li>
+        <li><b data-es="Rendimiento:" data-en="Performance:">Rendimiento:</b>&nbsp;<span data-es="procesador, tarjeta gráfica, memoria, disco y red" data-en="CPU, GPU, memory, disk and network">procesador, tarjeta gráfica, memoria, disco y red</span></li>
+        <li><b data-es="Clima:" data-en="Weather:">Clima:</b>&nbsp;<span data-es="ahora, amanecer, atardecer y pronóstico de 7 días" data-en="now, sunrise, sunset and 7-day forecast">ahora, amanecer, atardecer y pronóstico de 7 días</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 6 centro de control -->
+  <div class="parte al-reves aparecer">
+    <div class="foto angosta"><div class="brillo"></div><img src="img/centro.jpg" alt="Centro de control"></div>
+    <div class="texto">
+      <div class="numero">06</div>
+      <h3 data-es="Centro de control" data-en="Control center">Centro de control</h3>
+      <p data-es="Todo lo que tocas a diario, en un solo lugar." data-en="Everything you touch every day, in one place.">Todo lo que tocas a diario, en un solo lugar.</p>
+      <ul class="lista">
+        <li data-es="Volumen y brillo con barras grandes" data-en="Volume and brightness with big sliders">Volumen y brillo con barras grandes</li>
+        <li data-es="Wi-Fi o cable, Bluetooth y la música que suena" data-en="Wi-Fi or cable, Bluetooth and what's playing">Wi-Fi o cable, Bluetooth y la música que suena</li>
+        <li data-es="Elige por dónde sale el sonido: audífonos, parlantes o monitor" data-en="Pick where sound comes out: headphones, speakers or monitor">Elige por dónde sale el sonido: audífonos, parlantes o monitor</li>
+        <li data-es="No molestar, mantener despierta la PC y temporizador" data-en="Do not disturb, keep PC awake and timer">No molestar, mantener despierta la PC y temporizador</li>
+        <li data-es="Captura, silenciar, bloquear, suspender, reiniciar y apagar" data-en="Screenshot, mute, lock, sleep, restart and shut down">Captura, silenciar, bloquear, suspender, reiniciar y apagar</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 7 clic derecho -->
+  <div class="parte aparecer">
+    <div class="foto angosta"><div class="brillo"></div><img src="img/clic-derecho.jpg" alt="Menú del clic derecho"></div>
+    <div class="texto">
+      <div class="numero">07</div>
+      <h3 data-es="Clic derecho del escritorio" data-en="Desktop right-click">Clic derecho del escritorio</h3>
+      <p data-es="Un menú propio, más bonito y con lo que de verdad usas." data-en="Its own menu, prettier and with what you actually use.">Un menú propio, más bonito y con lo que de verdad usas.</p>
+      <ul class="lista">
+        <li data-es="Cambiar fondo, agregar widgets y abrir ajustes" data-en="Change wallpaper, add widgets and open settings">Cambiar fondo, agregar widgets y abrir ajustes</li>
+        <li data-es="Nueva carpeta, documento o terminal aquí" data-en="New folder, document or terminal here">Nueva carpeta, documento o terminal aquí</li>
+        <li data-es="Mostrar u ocultar los íconos del escritorio" data-en="Show or hide desktop icons">Mostrar u ocultar los íconos del escritorio</li>
+        <li data-es="El menú de Windows sigue a mano en «Más opciones»" data-en="The Windows menu is still there under “More options”">El menú de Windows sigue a mano en «Más opciones»</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="widgets" style="padding-top:20px"><div class="envoltura">
+  <div class="titulo aparecer"><span class="etiqueta">08</span><h2 data-es="Widgets en tu escritorio" data-en="Widgets on your desktop">Widgets en tu escritorio</h2><p data-es="Ponlos donde quieras, cámbiales el tamaño y quedan debajo de tus ventanas, nunca encima." data-en="Put them anywhere, resize them, and they stay under your windows, never on top.">Ponlos donde quieras, cámbiales el tamaño y quedan debajo de tus ventanas, nunca encima.</p></div>
+  <div class="widgets">
+    <figure class="aparecer"><img src="img/w-reloj.jpg" alt=""><figcaption><b data-es="Reloj" data-en="Clock">Reloj</b> · <span data-es="hora y fecha grandes" data-en="big time and date">hora y fecha grandes</span></figcaption></figure>
+    <figure class="aparecer"><img src="img/w-calendario.jpg" alt=""><figcaption><b data-es="Calendario" data-en="Calendar">Calendario</b> · <span data-es="con notas por día y el clima de la semana" data-en="with notes per day and the week's weather">con notas por día y el clima de la semana</span></figcaption></figure>
+    <figure class="aparecer"><img src="img/w-clima.jpg" alt=""><figcaption><b data-es="Clima" data-en="Weather">Clima</b> · <span data-es="se detecta tu ciudad sola" data-en="detects your city automatically">se detecta tu ciudad sola</span></figcaption></figure>
+    <figure class="aparecer"><img src="img/w-sistema.jpg" alt=""><figcaption><b data-es="Sistema" data-en="System">Sistema</b> · <span data-es="procesador, memoria y disco" data-en="CPU, memory and disk">procesador, memoria y disco</span></figcaption></figure>
+    <figure class="aparecer"><img src="img/w-fetch.jpg" alt=""><figcaption><b>astrea.fetch</b> · <span data-es="tu PC con estilo de terminal" data-en="your PC, terminal style">tu PC con estilo de terminal</span></figcaption></figure>
+    <figure class="aparecer"><img src="img/w-nota.jpg" alt=""><figcaption><b data-es="Nota" data-en="Note">Nota</b> · <span data-es="doble clic y escribe tus pendientes" data-en="double-click and write your to-dos">doble clic y escribe tus pendientes</span></figcaption></figure>
+    <figure class="aparecer"><img src="img/w-cuenta.jpg" alt=""><figcaption><b data-es="Cuenta regresiva" data-en="Countdown">Cuenta regresiva</b> · <span data-es="los días que faltan para tu fecha; se repite cada año para cumpleaños" data-en="days left to your date; repeats yearly for birthdays">los días que faltan para tu fecha; se repite cada año para cumpleaños</span></figcaption></figure>
+    <figure class="aparecer tarjeta" style="padding:22px"><div class="icono">＋</div><h3 data-es="Y más" data-en="And more">Y más</h3><p data-es="Música con portada, carpeta de vidrio con tus accesos y portapapeles para borrar lo que no quieres. Diez widgets en total, cada uno con su color, tamaño y vidrio." data-en="Music with cover art, a glass folder with your shortcuts and a clipboard to wipe what you don't want. Ten widgets in all, each with its own color, size and glass.">Música con portada, carpeta de vidrio con tus accesos y portapapeles para borrar lo que no quieres. Diez widgets en total, cada uno con su color, tamaño y vidrio.</p></figure>
+  </div>
+</div></section>
+
+<section id="personalizar"><div class="envoltura">
+  <div class="parte aparecer">
+    <div class="foto">
+      <div class="brillo"></div>
+      <div class="pestanas" data-grupo="ajustes">
+        <button class="activa" data-es="Apariencia" data-en="Appearance">Apariencia</button>
+        <button data-es="Fondo" data-en="Wallpaper">Fondo</button>
+        <button data-es="Dock" data-en="Dock">Dock</button>
+      </div>
+      <div class="marco-pestana" id="ajustes">
+        <img class="activa" src="img/ajustes-apariencia.jpg" alt="Ajustes de apariencia">
+        <img src="img/ajustes-fondo.jpg" alt="Ajustes de fondo">
+        <img src="img/ajustes-dock.jpg" alt="Ajustes del dock">
+      </div>
+    </div>
+    <div class="texto">
+      <div class="numero">09</div>
+      <h3 data-es="Personaliza todo, sin tocar código" data-en="Customize everything, no code needed">Personaliza todo, sin tocar código</h3>
+      <p data-es="Una ventana de ajustes con buscador y 12 secciones. Cada cambio se ve al instante." data-en="A settings window with search and 12 sections. Every change shows instantly.">Una ventana de ajustes con buscador y 12 secciones. Cada cambio se ve al instante.</p>
+      <ul class="lista">
+        <li data-es="12 temas de un toque, o colores que salen solos de tu fondo de pantalla" data-en="12 one-tap themes, or colors taken automatically from your wallpaper">12 temas de un toque, o colores que salen solos de tu fondo de pantalla</li>
+        <li data-es="«Mis estilos»: guarda tu look con un nombre y vuelve a él con un toque" data-en="“My styles”: save your look with a name and go back to it with one tap">«Mis estilos»: guarda tu look con un nombre y vuelve a él con un toque</li>
+        <li data-es="Fondos animados: tu propio video o GIF, que se pausa cuando no se ve" data-en="Animated wallpapers: your own video or GIF, paused when hidden">Fondos animados: tu propio video o GIF, que se pausa cuando no se ve</li>
+        <li data-es="Vidrio oscuro, claro o transparente; esquinas, bordes, sombras y letras" data-en="Dark, light or clear glass; corners, borders, shadows and fonts">Vidrio oscuro, claro o transparente; esquinas, bordes, sombras y letras</li>
+        <li data-es="Dock abajo con tus apps y efecto de lupa al pasar el mouse" data-en="Bottom dock with your apps and a magnify effect on hover">Dock abajo con tus apps y efecto de lupa al pasar el mouse</li>
+        <li data-es="Sonidos propios, idioma español o inglés, y modo ligero para PCs más viejas" data-en="Its own sounds, Spanish or English, and a light mode for older PCs">Sonidos propios, idioma español o inglés, y modo ligero para PCs más viejas</li>
+      </ul>
+      <div class="temas">
+        <span><i style="background:#9ccbfb"></i>Cielo</span><span><i style="background:#f7a8c8"></i>Sakura</span><span><i style="background:#8de0bd"></i>Menta</span><span><i style="background:#c4a7f5"></i>Lavanda</span><span><i style="background:#ffb27a"></i>Atardecer</span><span><i style="background:#7aa2ff"></i>Medianoche</span><span><i style="background:#dfe7f5"></i>Cristal</span><span><i style="background:#5b9be0"></i>Nube</span><span><i style="background:#ff5fd2"></i>Neón</span><span><i style="background:#d0d0d0"></i>Minimal</span><span><i style="background:#fff"></i><span data-es="Blanco y negro" data-en="Black and white">Blanco y negro</span></span><span><i style="background:#202020;border:1px solid #555"></i>Tinta</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="rejilla" style="margin-top:20px">
+    <div class="tarjeta aparecer"><div class="icono">🎮</div><h3 data-es="Modo juego" data-en="Game mode">Modo juego</h3><p data-es="Al abrir un juego, Astrea se esconde y pausa todo: animaciones, widgets, visualizador de música y mediciones. Tus FPS quedan para el juego." data-en="When you open a game, Astrea hides and pauses everything: animations, widgets, music visualizer and measurements. Your FPS stay with the game.">Al abrir un juego, Astrea se esconde y pausa todo: animaciones, widgets, visualizador de música y mediciones. Tus FPS quedan para el juego.</p></div>
+    <div class="tarjeta aparecer"><div class="icono">🪶</div><h3 data-es="Liviano" data-en="Lightweight">Liviano</h3><p data-es="Unos 40 MB de memoria y casi nada de procesador cuando no la usas." data-en="About 40 MB of memory and almost no CPU when idle.">Unos 40 MB de memoria y casi nada de procesador cuando no la usas.</p></div>
+    <div class="tarjeta aparecer"><div class="icono">🖥️</div><h3 data-es="Varias pantallas" data-en="Multiple screens">Varias pantallas</h3><p data-es="Funciona con 2 monitores o más y con cualquier tamaño o escala." data-en="Works with 2 or more monitors and any size or scaling.">Funciona con 2 monitores o más y con cualquier tamaño o escala.</p></div>
+    <div class="tarjeta aparecer"><div class="icono">↩️</div><h3 data-es="Siempre reversible" data-en="Always reversible">Siempre reversible</h3><p data-es="Lo que cambia de Windows se guarda y vuelve a como estaba al desinstalar." data-en="Whatever it changes in Windows is saved and restored when you uninstall.">Lo que cambia de Windows se guarda y vuelve a como estaba al desinstalar.</p></div>
+  </div>
+</div></section>
+
+<section id="instalar"><div class="envoltura">
+  <div class="titulo aparecer"><span class="etiqueta" data-es="Instalar" data-en="Install">Instalar</span><h2 data-es="Listo en menos de un minuto" data-en="Ready in under a minute">Listo en menos de un minuto</h2></div>
+  <div class="pasos">
+    <div class="paso aparecer"><div><h3 data-es="Descarga el instalador" data-en="Download the installer">Descarga el instalador</h3><p data-es="Toca «Descargar Astrea». Se baja un archivo llamado AstreaSetup.exe (4,3 MB)." data-en="Tap “Download Astrea”. A file called AstreaSetup.exe (4.3 MB) is downloaded.">Toca «Descargar Astrea». Se baja un archivo llamado AstreaSetup.exe (4,3 MB).</p></div></div>
+    <div class="paso aparecer"><div><h3 data-es="Ábrelo" data-en="Open it">Ábrelo</h3><p data-es="Haz doble clic en AstreaSetup.exe. Si Windows muestra «Windows protegió tu PC», toca «Más información» y luego «Ejecutar de todas formas»." data-en="Double-click AstreaSetup.exe. If Windows shows “Windows protected your PC”, tap “More info” and then “Run anyway”.">Haz doble clic en AstreaSetup.exe. Si Windows muestra «Windows protegió tu PC», toca «Más información» y luego «Ejecutar de todas formas».</p></div></div>
+    <div class="paso aparecer"><div><h3 data-es="Toca «Instalar»" data-en="Tap “Install”">Toca «Instalar»</h3><p data-es="Se instala solo para tu usuario. No pide contraseña de administrador." data-en="It installs for your user only. No admin password needed.">Se instala solo para tu usuario. No pide contraseña de administrador.</p></div></div>
+    <div class="paso aparecer"><div><h3 data-es="Elige tu estilo" data-en="Pick your style">Elige tu estilo</h3><p data-es="La primera vez, Astrea te pregunta tu fondo, tus colores y qué partes quieres usar. Todo se puede cambiar después." data-en="The first time, Astrea asks for your wallpaper, colors and which parts you want. You can change everything later.">La primera vez, Astrea te pregunta tu fondo, tus colores y qué partes quieres usar. Todo se puede cambiar después.</p></div></div>
+    <div class="paso aparecer"><div><h3 data-es="¡Disfruta!" data-en="Enjoy!">¡Disfruta!</h3><p data-es="Presiona la tecla Windows para abrir el menú de apps, o clic derecho en el escritorio → «Ajustes de Astrea» para personalizar." data-en="Press the Windows key to open the app menu, or right-click the desktop → “Astrea settings” to customize.">Presiona la tecla Windows para abrir el menú de apps, o clic derecho en el escritorio → «Ajustes de Astrea» para personalizar.</p></div></div>
+  </div>
+  <p class="nota aparecer" data-es="El aviso de Windows sale porque Astrea es nueva y todavía no tiene firma digital de pago. Es normal en programas pequeños." data-en="The Windows warning appears because Astrea is new and doesn't have a paid digital signature yet. It's normal for small programs.">El aviso de Windows sale porque Astrea es nueva y todavía no tiene firma digital de pago. Es normal en programas pequeños.</p>
+</div></section>
+
+<section id="desinstalar" style="padding-top:10px"><div class="envoltura">
+  <div class="titulo aparecer"><span class="etiqueta" data-es="Desinstalar" data-en="Uninstall">Desinstalar</span><h2 data-es="Y si un día quieres quitarlo" data-en="And if you ever want to remove it">Y si un día quieres quitarlo</h2><p data-es="Windows vuelve a verse exactamente como antes." data-en="Windows goes back to exactly how it was.">Windows vuelve a verse exactamente como antes.</p></div>
+  <div class="pasos">
+    <div class="paso aparecer"><div><h3 data-es="Desde Astrea" data-en="From Astrea">Desde Astrea</h3><p data-es="Ajustes de Astrea → Acerca de → «Desinstalar»." data-en="Astrea settings → About → “Uninstall”.">Ajustes de Astrea → Acerca de → «Desinstalar».</p></div></div>
+    <div class="paso aparecer"><div><h3 data-es="O desde Windows" data-en="Or from Windows">O desde Windows</h3><p data-es="Configuración → Aplicaciones → busca «Astrea» → Desinstalar." data-en="Settings → Apps → find “Astrea” → Uninstall.">Configuración → Aplicaciones → busca «Astrea» → Desinstalar.</p></div></div>
+    <div class="paso aparecer"><div><h3 data-es="Tú decides sobre tus ajustes" data-en="You decide about your settings">Tú decides sobre tus ajustes</h3><p data-es="Te pregunta si quieres borrar tus ajustes o guardarlos por si vuelves." data-en="It asks whether to delete your settings or keep them in case you come back.">Te pregunta si quieres borrar tus ajustes o guardarlos por si vuelves.</p></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:10px"><div class="envoltura">
+  <div class="titulo aparecer"><h2 data-es="Lo que necesitas" data-en="What you need">Lo que necesitas</h2></div>
+  <div class="requisitos">
+    <div class="req aparecer"><b>Windows 10 / 11</b><span data-es="versión 1809 o más nueva" data-en="version 1809 or newer">versión 1809 o más nueva</span></div>
+    <div class="req aparecer"><b>4,3 MB</b><span data-es="de descarga (8 MB instalado)" data-en="download (8 MB installed)">de descarga (8 MB instalado)</span></div>
+    <div class="req aparecer"><b>~40 MB</b><span data-es="de memoria mientras la usas" data-en="of memory while in use">de memoria mientras la usas</span></div>
+    <div class="req aparecer"><b>0</b><span data-es="cosas extra que instalar" data-en="extra things to install">cosas extra que instalar</span></div>
+  </div>
+</div></section>
+
+<section id="preguntas" style="padding-top:10px"><div class="envoltura">
+  <div class="titulo aparecer"><h2 data-es="Preguntas" data-en="Questions">Preguntas</h2></div>
+  <details class="aparecer"><summary data-es="¿Cuesta algo?" data-en="Does it cost anything?">¿Cuesta algo?</summary><p data-es="No, Astrea es gratis." data-en="No, Astrea is free.">No, Astrea es gratis.</p></details>
+  <details class="aparecer"><summary data-es="¿Le baja los FPS a mis juegos?" data-en="Will it lower my game FPS?">¿Le baja los FPS a mis juegos?</summary><p data-es="No. Cuando abres un juego, Astrea se esconde y deja de dibujar hasta que lo cierras." data-en="No. When you open a game, Astrea hides and stops drawing until you close it.">No. Cuando abres un juego, Astrea se esconde y deja de dibujar hasta que lo cierras.</p></details>
+  <details class="aparecer"><summary data-es="¿Cambia algo de Windows para siempre?" data-en="Does it change Windows permanently?">¿Cambia algo de Windows para siempre?</summary><p data-es="No. Todo lo que cambia (barra, sonidos, íconos) se guarda y vuelve a como estaba al desinstalar." data-en="No. Everything it changes (taskbar, sounds, icons) is saved and restored when you uninstall.">No. Todo lo que cambia (barra, sonidos, íconos) se guarda y vuelve a como estaba al desinstalar.</p></details>
+  <details class="aparecer"><summary data-es="¿Puedo usar mi propio fondo animado?" data-en="Can I use my own animated wallpaper?">¿Puedo usar mi propio fondo animado?</summary><p data-es="Sí: un video (MP4) o un GIF tuyo, desde Ajustes → Fondo y escritorio." data-en="Yes: your own video (MP4) or GIF, from Settings → Wallpaper and desktop.">Sí: un video (MP4) o un GIF tuyo, desde Ajustes → Fondo y escritorio.</p></details>
+  <details class="aparecer"><summary data-es="¿Y si algo se ve raro?" data-en="What if something looks off?">¿Y si algo se ve raro?</summary><p data-es="En Ajustes → General puedes volver todo a como venía, o apagar la parte que no te guste." data-en="In Settings → General you can reset everything, or turn off any part you don't like.">En Ajustes → General puedes volver todo a como venía, o apagar la parte que no te guste.</p></details>
+</div></section>
+
+<section class="final"><div class="envoltura aparecer">
+  <h2><span class="degradado" data-es="Dale a tu Windows" data-en="Give your Windows">Dale a tu Windows</span><br><span data-es="la cara que quieres" data-en="the look you want">la cara que quieres</span></h2>
+  <a class="boton lleno" href="AstreaSetup.exe" download>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+    <span data-es="Descargar Astrea gratis" data-en="Download Astrea for free">Descargar Astrea gratis</span>
+  </a>
+</div></section>
+
+<footer><div class="envoltura">
+  <p>Astrea © 2026 ccrccne · <span data-es="Todos los derechos reservados" data-en="All rights reserved">Todos los derechos reservados</span></p>
+</div></footer>
+
+<script>
+  // estrellas suaves de fondo
+  const c=document.getElementById('estrellas'),x=c.getContext('2d');let e=[];
+  function tam(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;e=Array.from({length:Math.round(innerWidth/9)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:(Math.random()*1.3+.3)*devicePixelRatio,f:Math.random()*6.28,v:.4+Math.random()}))}
+  addEventListener('resize',tam);tam();
+  const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function dibujar(t){x.clearRect(0,0,c.width,c.height);for(const s of e){x.globalAlpha=.25+.55*(.5+.5*Math.sin(s.f+t/1000*s.v));x.fillStyle='#dfe9ff';x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fill()}if(!quieto)requestAnimationFrame(dibujar)}
+  requestAnimationFrame(dibujar);
+  // aparecer al bajar
+  const o=new IntersectionObserver(es=>es.forEach(z=>{if(z.isIntersecting){z.target.classList.add('visto');o.unobserve(z.target)}}),{threshold:.1});
+  document.querySelectorAll('.aparecer').forEach(n=>o.observe(n));
+  // pestañas de fotos
+  document.querySelectorAll('.pestanas').forEach(p=>{
+    const fotos=document.getElementById(p.dataset.grupo).querySelectorAll('img'),bs=p.querySelectorAll('button');
+    bs.forEach((b,i)=>b.onclick=()=>{bs.forEach(z=>z.classList.remove('activa'));fotos.forEach(z=>z.classList.remove('activa'));b.classList.add('activa');fotos[i].classList.add('activa')});
+  });
+  // español / inglés
+  let en=!navigator.language.startsWith('es');const b=document.getElementById('idioma');
+  function poner(){document.documentElement.lang=en?'en':'es';document.querySelectorAll('[data-es]').forEach(n=>n.textContent=en?n.dataset.en:n.dataset.es);b.textContent=en?'Español':'English'}
+  b.onclick=()=>{en=!en;poner()};if(en)poner();
+</script>
+</body>
+</html>
