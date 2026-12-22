@@ -1,3 +1,3 @@
-1.3.3
-Ahora Astrea te avisa sola cuando sale una versión nueva y la instala con un clic.
-Astrea now tells you when a new version is out and installs it in one click.
+1.3.4
+Más liviana: la música del panel cerrado ya no se sigue dibujando y Astrea revisa menos cosas cuando no la usas.
+Lighter: the closed panel no longer keeps drawing and Astrea checks less when you are not using it.
