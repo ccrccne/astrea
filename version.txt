@@ -1,3 +1,3 @@
-1.4.1
-El aviso de versión nueva llega más rápido. También trae el dock fijo y en cualquier lado.
-Update notices arrive sooner. Also includes the dock pinned on any edge.
+1.4.2
+Al presionar la tecla Windows ya puedes escribir de una vez en el buscador, sin hacer clic.
+Press the Windows key and start typing in the search box right away, no click needed.
