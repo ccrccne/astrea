@@ -1,3 +1,3 @@
-1.3.8
-Mezclador de volumen en la barra: sube, baja o silencia cada programa por separado.
-Volume mixer on the bar: raise, lower or mute each app separately.
+1.3.9
+Los íconos de segundo plano en la barra ahora son más pequeños y van más juntos.
+Background app icons on the bar are now smaller and closer together.
