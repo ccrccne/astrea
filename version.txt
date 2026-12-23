@@ -1,3 +1,3 @@
-1.3.9
-Los íconos de segundo plano en la barra ahora son más pequeños y van más juntos.
-Background app icons on the bar are now smaller and closer together.
+1.4.0
+El dock se puede fijar y poner abajo, arriba, a la izquierda o a la derecha (Ajustes > Dock).
+The dock can be pinned and placed at the bottom, top, left or right (Settings > Dock).
