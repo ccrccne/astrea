@@ -1,3 +1,3 @@
-1.3.6
-La opción de la barra ahora se llama «Barra fija u oculta» y es la primera en Ajustes → Barra.
-The bar option is now called “Pin or hide the bar” and comes first in Settings → Bar.
+1.3.7
+Botón nuevo en la barra: un toque minimiza todas las ventanas y otro las devuelve como estaban.
+New button on the bar: one click minimizes every window, another brings them back as they were.
