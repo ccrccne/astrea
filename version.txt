@@ -1,3 +1,3 @@
-1.3.7
-Botón nuevo en la barra: un toque minimiza todas las ventanas y otro las devuelve como estaban.
-New button on the bar: one click minimizes every window, another brings them back as they were.
+1.3.8
+Mezclador de volumen en la barra: sube, baja o silencia cada programa por separado.
+Volume mixer on the bar: raise, lower or mute each app separately.
