@@ -1,3 +1,3 @@
-1.4.2
-Al presionar la tecla Windows ya puedes escribir de una vez en el buscador, sin hacer clic.
-Press the Windows key and start typing in the search box right away, no click needed.
+1.5.0
+Vista previa de ventanas: deja el mouse sobre un programa abierto, en la barra o en el dock, y sale su ventana en pequeño.
+Window previews: rest the mouse on an open app, on the bar or the dock, to see its window in small.
