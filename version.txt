@@ -1,3 +1,3 @@
-1.6.1
-Minecraft y otros programas hechos en Java ahora salen con su propio ícono en la barra y en el dock.
-Minecraft and other Java programs now show their own icon on the bar and the dock.
+1.6.2
+Arreglado: ya no quedan tiritas en la orilla de abajo, y el dock y el marco no se minimizan con las demás ventanas.
+Fixed: no more little strips along the bottom edge, and the dock and frame no longer get minimized with your windows.
