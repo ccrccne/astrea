@@ -1,3 +1,3 @@
-1.6.2
-Arreglado: ya no quedan tiritas en la orilla de abajo, y el dock y el marco no se minimizan con las demás ventanas.
-Fixed: no more little strips along the bottom edge, and the dock and frame no longer get minimized with your windows.
+1.7.0
+Nuevo: clic derecho en un programa (barra, dock o menú de apps) y salen sus archivos recientes, como tus notas del Bloc de notas.
+New: right-click a program (bar, dock or app menu) to see its recent files, like your Notepad notes.
