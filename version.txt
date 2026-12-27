@@ -1,3 +1,3 @@
-1.7.2
-Arreglado: la barra y el dock ya no se quedan detrás de tus programas.
-Fixed: the bar and the dock no longer get stuck behind your apps.
+1.7.3
+Arreglado: los programas en segundo plano ya no salen con el ícono vacío.
+Fixed: background apps no longer show an empty icon.
