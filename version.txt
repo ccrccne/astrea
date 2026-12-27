@@ -1,3 +1,3 @@
-1.7.1
-Arreglado: ya no quedan programas sin ícono en la barra ni en el dock.
-Fixed: no more programs without an icon in the bar or dock.
+1.7.2
+Arreglado: la barra y el dock ya no se quedan detrás de tus programas.
+Fixed: the bar and the dock no longer get stuck behind your apps.
